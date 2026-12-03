@@ -1,0 +1,208 @@
+{
+  "name": "solo-0091-vergence-print",
+  "project_shape": "frontend",
+  "modules": [
+    {
+      "id": "colors",
+      "path": "domain/colors.js"
+    },
+    {
+      "id": "depth-import",
+      "path": "domain/depth-import.js"
+    },
+    {
+      "id": "depth-preview",
+      "path": "domain/depth-preview.js"
+    },
+    {
+      "id": "depth",
+      "path": "domain/depth.js"
+    },
+    {
+      "id": "dimensions",
+      "path": "domain/dimensions.js"
+    },
+    {
+      "id": "disparity",
+      "path": "domain/disparity.js"
+    },
+    {
+      "id": "geometry",
+      "path": "domain/geometry.js"
+    },
+    {
+      "id": "inspect",
+      "path": "domain/inspect.js"
+    },
+    {
+      "id": "links",
+      "path": "domain/links.js"
+    },
+    {
+      "id": "palette",
+      "path": "domain/palette.js"
+    },
+    {
+      "id": "projection",
+      "path": "domain/projection.js"
+    },
+    {
+      "id": "render",
+      "path": "domain/render.js"
+    },
+    {
+      "id": "row",
+      "path": "domain/row.js"
+    },
+    {
+      "id": "sample",
+      "path": "domain/sample.js"
+    },
+    {
+      "id": "seed",
+      "path": "domain/seed.js"
+    },
+    {
+      "id": "stats",
+      "path": "domain/stats.js"
+    },
+    {
+      "id": "union",
+      "path": "domain/union.js"
+    },
+    {
+      "id": "visibility",
+      "path": "domain/visibility.js"
+    },
+    {
+      "id": "canvas-view",
+      "path": "ui/canvas-view.js"
+    },
+    {
+      "id": "controls",
+      "path": "ui/controls.js"
+    },
+    {
+      "id": "elements",
+      "path": "ui/elements.js"
+    },
+    {
+      "id": "export",
+      "path": "ui/export.js"
+    },
+    {
+      "id": "import-image",
+      "path": "ui/import-image.js"
+    },
+    {
+      "id": "inspection-view",
+      "path": "ui/inspection-view.js"
+    },
+    {
+      "id": "main",
+      "path": "ui/main.js"
+    },
+    {
+      "id": "position",
+      "path": "ui/position.js"
+    },
+    {
+      "id": "probe",
+      "path": "ui/probe.js"
+    },
+    {
+      "id": "render-view",
+      "path": "ui/render-view.js"
+    },
+    {
+      "id": "scanline",
+      "path": "ui/scanline.js"
+    },
+    {
+      "id": "status",
+      "path": "ui/status.js"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "depth",
+      "name": "深度图读取",
+      "entry": "ui/main.js",
+      "steps": [
+        "读取灰度图并映射亮度",
+        "亮度对应归一化深度并可单独预览"
+      ],
+      "success": "亮度对应归一化深度并可单独预览",
+      "failure": "拒绝透明或超尺寸图像",
+      "verification": "npm run demo",
+      "module_ids": [
+        "depth-import",
+        "dimensions",
+        "depth-preview"
+      ]
+    },
+    {
+      "id": "occlusion",
+      "name": "双眼遮挡",
+      "entry": "ui/main.js",
+      "steps": [
+        "对深度阶逐行生成左右投影",
+        "单眼遮挡即排除该候选等色关系"
+      ],
+      "success": "单眼遮挡即排除该候选等色关系",
+      "failure": "越过画幅的候选记录为越界",
+      "verification": "npm run demo",
+      "module_ids": [
+        "disparity",
+        "projection",
+        "visibility",
+        "links"
+      ]
+    },
+    {
+      "id": "dots",
+      "name": "点阵着色",
+      "entry": "ui/main.js",
+      "steps": [
+        "合并有效像素对并按等价类着色",
+        "同组像素始终同色，相同种子生成相同图像"
+      ],
+      "success": "同组像素始终同色，相同种子生成相同图像",
+      "failure": "非法调色板、深度或间距被拒绝",
+      "verification": "npm run demo",
+      "module_ids": [
+        "union",
+        "seed",
+        "colors",
+        "row",
+        "render"
+      ]
+    },
+    {
+      "id": "inspect",
+      "name": "扫描线检查",
+      "entry": "ui/main.js",
+      "steps": [
+        "选择一行及深度点后重算对应关系",
+        "返回坐标对、间距和遮挡状态"
+      ],
+      "success": "返回坐标对、间距和遮挡状态",
+      "failure": "无有效对时仍可检查排除原因",
+      "verification": "npm run demo",
+      "module_ids": [
+        "inspect",
+        "probe",
+        "scanline",
+        "stats"
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "深度图读取",
+      "双眼遮挡",
+      "点阵着色",
+      "扫描线检查"
+    ]
+  }
+}

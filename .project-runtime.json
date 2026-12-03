@@ -1,0 +1,28 @@
+{
+  "project_shape": "frontend",
+  "language": "JavaScript ES modules",
+  "source_extensions": [
+    ".js"
+  ],
+  "testing": "deferred",
+  "build_command": "npm run build",
+  "run_command": "npm start",
+  "workflow_checks": [
+    {
+      "workflow_id": "depth",
+      "command": "npm run demo"
+    },
+    {
+      "workflow_id": "occlusion",
+      "command": "npm run demo"
+    },
+    {
+      "workflow_id": "dots",
+      "command": "npm run demo"
+    },
+    {
+      "workflow_id": "inspect",
+      "command": "npm run demo"
+    }
+  ]
+}
