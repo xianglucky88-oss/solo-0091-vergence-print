@@ -23,4 +23,4 @@ npm start
 npm run demo
 ```
 
-演示以小规模素材验证领域流程与错误处理。专用测试套件留待后续开发。更多规则和入口见 [PROJECT_SPEC.md](PROJECT_SPEC.md)。
+演示以小规模素材验证领域流程与错误处理，并覆盖混合方向制版的遮挡、越界、权重冲突和钉点配色。专用测试套件留待后续开发。更多规则和入口见 [PROJECT_SPEC.md](PROJECT_SPEC.md)。

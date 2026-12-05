@@ -1,5 +1,5 @@
-export function pixelGroups(width) {
-  const parent = Int32Array.from({ length: width }, (_, i) => i);
+export function pixelGroups(size) {
+  const parent = Int32Array.from({ length: size }, (_, i) => i);
   function root(index) {
     while (parent[index] !== index) {
       parent[index] = parent[parent[index]];
