@@ -21,6 +21,7 @@ npm start
 
 ```sh
 npm run demo
+npm run fine-demo
 ```
 
-演示以小规模素材验证领域流程与错误处理。专用测试套件留待后续开发。更多规则和入口见 [PROJECT_SPEC.md](PROJECT_SPEC.md)。
+演示以小规模素材验证领域流程与错误处理；`fine-demo` 专门验证精细制版的连续条带遮挡、整点覆盖、前景优先选择与双印色类约束。专用测试套件留待后续开发。更多规则和入口见 [PROJECT_SPEC.md](PROJECT_SPEC.md)。

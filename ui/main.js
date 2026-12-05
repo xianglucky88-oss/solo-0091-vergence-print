@@ -10,11 +10,14 @@ import { exportPng } from './export.js';
 let map = sampleDepth();
 let ticket = 0;
 let optics;
+let fine = null;
 let point = { row: 160, center: 320 };
-const redrawProbe = () => updateInspection(elements, map, optics, point);
+const redrawProbe = () => updateInspection(elements, map, optics, point, fine);
 const notify = message => { elements.error.textContent = message; };
 function drawMap() {
-  optics = updateViews(elements, map, readOptions(elements.form));
+  const next = updateViews(elements, map, readOptions(elements.form));
+  optics = next.optics;
+  fine = next.fine;
   redrawProbe();
   notify('');
 }

@@ -15,6 +15,26 @@
       "path": "domain/depth-preview.js"
     },
     {
+      "id": "fine-candidates",
+      "path": "domain/fine-candidates.js"
+    },
+    {
+      "id": "fine-options",
+      "path": "domain/fine-options.js"
+    },
+    {
+      "id": "fine-row",
+      "path": "domain/fine-row.js"
+    },
+    {
+      "id": "fine-select",
+      "path": "domain/fine-select.js"
+    },
+    {
+      "id": "fine-visibility",
+      "path": "domain/fine-visibility.js"
+    },
+    {
       "id": "depth",
       "path": "domain/depth.js"
     },
@@ -195,6 +215,26 @@
         "scanline",
         "stats"
       ]
+    },
+    {
+      "id": "fine-plate",
+      "name": "精细制版",
+      "entry": "ui/main.js",
+      "steps": [
+        "指定扫描行在舍入视差前按连续源条带计算双眼可见片段",
+        "整点量化候选等色点对并以前景覆盖优先、背景其次的顺序选择",
+        "双印色类在最小色距约束下完成等色链配色"
+      ],
+      "success": "写进成片的点对两眼等色且前景覆盖最大",
+      "failure": "无法配色时回收最小背景对，越界或遮挡条带记为不可见",
+      "verification": "npm run fine-demo",
+      "module_ids": [
+        "fine-visibility",
+        "fine-candidates",
+        "fine-select",
+        "fine-row",
+        "fine-options"
+      ]
     }
   ],
   "complexity": {
@@ -202,7 +242,8 @@
       "深度图读取",
       "双眼遮挡",
       "点阵着色",
-      "扫描线检查"
+      "扫描线检查",
+      "精细制版"
     ]
   }
 }

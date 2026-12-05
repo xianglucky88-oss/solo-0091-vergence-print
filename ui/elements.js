@@ -1,1 +1,1 @@
-export const elements = Object.fromEntries(['print', 'depth', 'totals', 'ruler', 'row', 'column', 'scanline', 'probe', 'form', 'file', 'download', 'demo', 'error'].map(id => [id, document.getElementById(id)]));
+export const elements = Object.fromEntries(['print', 'depth', 'totals', 'fine', 'ruler', 'row', 'column', 'scanline', 'probe', 'form', 'file', 'download', 'demo', 'error'].map(id => [id, document.getElementById(id)]));
