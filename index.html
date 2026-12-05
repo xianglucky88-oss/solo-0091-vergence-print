@@ -6,4 +6,24 @@
 <p id="error" role="alert"></p>
 <div class="art"><section><h2>立体点阵</h2><canvas id="print" aria-label="立体点阵图"></canvas><p id="ruler"></p></section><section><h2>深度图</h2><canvas id="depth" aria-label="深度图，亮处较近"></canvas><p>亮处较近。点击图像或用下方滑杆检查像素对。</p></section></div>
 <section class="inspection"><div class="scan-head"><h2>扫描线检查</h2><p id="totals" aria-live="polite"></p></div><canvas id="scanline" aria-label="扫描线深度与可见状态"></canvas><div class="sliders"><label>行<input type="range" id="row" min="0"></label><label>列<input type="range" id="column" min="0"></label></div><output id="probe" aria-live="polite"></output></section>
+<section class="lamp" id="lamp-panel">
+  <div class="scan-head"><h2>闭合灯罩制版</h2><p id="lampStatus" aria-live="polite">整圈粘接：每对立体印点完整留在同一片上，缝带列纯白。</p></div>
+  <form id="lampForm">
+    <label>候选粘缝起列（按工单顺序，逗号分隔）<input id="lampCandidates" type="text" value="58,35,29,61,0" required></label>
+    <label>共同缝宽（px）<input id="lampSeamWidth" type="number" min="1" step="1" value="1" required></label>
+    <label>印成片数<input id="lampPieces" type="number" min="1" step="1" value="2" required></label>
+    <label>最小有效印宽<input id="lampMin" type="number" min="0" step="1" value="27" required></label>
+    <label>最大有效印宽<input id="lampMax" type="number" min="0" step="1" value="35" required></label>
+    <label>保护源点（列:权重，逗号分隔，行默认 0）<input id="lampProtect" type="text" value="1:2,6:1"></label>
+    <button type="submit">计算并出版</button>
+    <button type="button" id="lampAccept">载入 64×1 验收样图并填单</button>
+    <button type="button" id="lampDownload">导出灯罩 PNG</button>
+  </form>
+  <p id="lampError" role="alert"></p>
+  <div class="lamp-art"><canvas id="lampPrint" aria-label="闭合灯罩送印 PNG，仍为原尺寸，首列是工单中最早已选粘缝起列"></canvas></div>
+  <div id="lampSegments" class="segments" aria-label="PNG 顺序的缝带与各片范围"></div>
+  <ul id="lampPieces" class="piece-list"></ul>
+  <div class="sliders"><label>行<input type="range" id="lampRow" min="0" max="0" value="0"></label><label>原图列（点查）<input type="range" id="lampColumn" min="0" max="63" value="1"></label></div>
+  <output id="lampProbe" aria-live="polite">点击灯罩 PNG 或拖动原图列滑杆，按原图坐标查看遮挡、入缝与分片原因。</output>
+</section>
 </main><script type="module" src="./ui/main.js"></script></body></html>

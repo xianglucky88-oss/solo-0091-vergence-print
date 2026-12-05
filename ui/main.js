@@ -1,4 +1,5 @@
 import { sampleDepth } from '../domain/sample.js';
+import { depthMap } from '../domain/depth.js';
 import { elements } from './elements.js';
 import { readOptions, limitPeriod } from './controls.js';
 import { loadDepth } from './import-image.js';
@@ -6,6 +7,7 @@ import { positionAt } from './position.js';
 import { updateViews } from './render-view.js';
 import { updateInspection } from './inspection-view.js';
 import { exportPng } from './export.js';
+import { initLampPanel } from './lamp-panel.js';
 
 let map = sampleDepth();
 let ticket = 0;
@@ -56,3 +58,16 @@ for (const input of [elements.row, elements.column]) input.addEventListener('inp
 });
 elements.download.addEventListener('click', () => exportPng(elements.print, notify));
 switchMap(map);
+
+initLampPanel({
+  getMap: () => map,
+  getOptions: () => readOptions(elements.form),
+  loadAcceptanceFixture: () => {
+    const fixture = depthMap(64, 1, x => (x === 1 ? 1 : 0));
+    elements.form.elements.period.value = 12;
+    elements.form.elements.relief.value = 25;
+    elements.form.elements.seed.value = 193;
+    elements.form.elements.palette.value = 'mono';
+    switchMap(fixture);
+  },
+});

@@ -75,6 +75,22 @@
       "path": "domain/visibility.js"
     },
     {
+      "id": "cylinder",
+      "path": "domain/cylinder.js"
+    },
+    {
+      "id": "seams",
+      "path": "domain/seams.js"
+    },
+    {
+      "id": "lamp",
+      "path": "domain/lamp.js"
+    },
+    {
+      "id": "lamp-inspect",
+      "path": "domain/lamp-inspect.js"
+    },
+    {
       "id": "canvas-view",
       "path": "ui/canvas-view.js"
     },
@@ -121,6 +137,14 @@
     {
       "id": "status",
       "path": "ui/status.js"
+    },
+    {
+      "id": "lamp-panel",
+      "path": "ui/lamp-panel.js"
+    },
+    {
+      "id": "lamp-export",
+      "path": "ui/lamp-export.js"
     }
   ],
   "workflows": [
@@ -195,6 +219,29 @@
         "scanline",
         "stats"
       ]
+    },
+    {
+      "id": "lamp",
+      "name": "闭合灯罩制版",
+      "entry": "ui/main.js",
+      "steps": [
+        "每行最右列接最左列，按整圈实际印点做双眼最近表面遮挡",
+        "枚举候选粘缝起列组合，校验缝带不重叠与各片有效印宽",
+        "按保护权重和、保住对数、工单序号依次选最佳缝套",
+        "幸存对串等色链并按最小原图横坐标配色，输出原尺寸旋转 PNG",
+        "预览各片范围与有效宽度，点查遮挡、入缝与分片原因"
+      ],
+      "success": "选出满足片数与印宽的缝套，每对印点完整留在同片，PNG 首列起于工单最早已选缝起列且缝带纯白",
+      "failure": "无合格方案时说明未找到满足片数和印宽的方案并保留上次成功印版",
+      "verification": "npm run lamp",
+      "module_ids": [
+        "cylinder",
+        "seams",
+        "lamp",
+        "lamp-inspect",
+        "lamp-panel",
+        "lamp-export"
+      ]
     }
   ],
   "complexity": {
@@ -202,7 +249,8 @@
       "深度图读取",
       "双眼遮挡",
       "点阵着色",
-      "扫描线检查"
+      "扫描线检查",
+      "闭合灯罩粘缝选优与分片校样"
     ]
   }
 }

@@ -7,6 +7,7 @@ import { disparity } from '../domain/disparity.js';
 import { inspectRow } from '../domain/inspect.js';
 import { render } from '../domain/render.js';
 import { depthPixels } from '../domain/depth-preview.js';
+import { verifyLampAcceptance } from './lamp-acceptance.js';
 
 const map = sampleDepth();
 const output = render(map, defaults);
@@ -39,3 +40,6 @@ gray[3] = 0;
 assert.throws(() => fromRgba(64, 1, gray), /不透明/);
 assert.throws(() => render(flat, { ...options, period: 96 }), /间距/);
 console.log('通过 · 导入、预览和输入验证');
+
+verifyLampAcceptance();
+console.log('通过 · 闭合灯罩制版全流程验收');
