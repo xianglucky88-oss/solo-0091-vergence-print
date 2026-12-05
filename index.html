@@ -1,9 +1,22 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>融点工房</title><link rel="stylesheet" href="./style.css"></head>
 <body><main>
-<header><div><h1>融点工房</h1><p>从深度图生成可打印的单图随机点立体画</p></div><button id="download">导出点阵 PNG</button></header>
+<header><div><h1>融点工房</h1><p>从深度图生成可打印的单图随机点立体画，并在渗墨纸样上重排等色链</p></div><button id="download">导出落墨版 PNG</button></header>
 <form id="form"><label>深度图<input id="file" type="file" accept="image/png,image/jpeg,image/webp"></label><label>参考间距（px）<input type="number" name="period" min="12" max="240" value="76" required></label><label>深度幅度（%）<input type="number" name="relief" min="0" max="48" value="28" required></label><label>种子<input type="number" name="seed" min="-2147483648" max="2147483647" value="193" required></label><label>色板<select name="palette"><option value="ink">墨绿</option><option value="citrus">柑橘</option><option value="mono">灰度</option></select></label><button type="submit">生成</button><button type="button" id="demo">载入示例</button></form>
 <p id="error" role="alert"></p>
 <div class="art"><section><h2>立体点阵</h2><canvas id="print" aria-label="立体点阵图"></canvas><p id="ruler"></p></section><section><h2>深度图</h2><canvas id="depth" aria-label="深度图，亮处较近"></canvas><p>亮处较近。点击图像或用下方滑杆检查像素对。</p></section></div>
 <section class="inspection"><div class="scan-head"><h2>扫描线检查</h2><p id="totals" aria-live="polite"></p></div><canvas id="scanline" aria-label="扫描线深度与可见状态"></canvas><div class="sliders"><label>行<input type="range" id="row" min="0"></label><label>列<input type="range" id="column" min="0"></label></div><output id="probe" aria-live="polite"></output></section>
+<section class="reink">
+<div class="scan-head"><h2>渗墨重排</h2><p>纸样会把每个墨点染到上下左右相邻点。勾选允许重新着墨的等色链，整条链一并转墨或转白；未勾选的链保持原状。</p></div>
+<div class="reink-grid"><label>可选链<p id="chainCount" class="hint"></p><span class="chain-tools"><button type="button" id="chainsAll">全选</button><button type="button" id="chainsNone">全不选</button></span></label></div>
+<details id="reinkControls"><summary>链花名册、分区与校准点</summary>
+<div class="chain-picker" id="chainPicker" aria-label="可选等色链"></div>
+<form id="regionForm" class="inline"><label>分区左列<input id="regionX0" type="number" min="0" value="0" required></label><label>上侧行<input id="regionY0" type="number" min="0" value="0" required></label><label>分区右列<input id="regionX1" type="number" min="0" value="0" required></label><label>下侧行<input id="regionY1" type="number" min="0" value="0" required></label><label>最少黑点<input id="regionMin" type="number" min="0" value="0" required></label><label>最多黑点<input id="regionMax" type="number" min="0" value="0" required></label><button type="submit" id="regionAdd">加分区</button></form>
+<form id="calibForm" class="inline"><label>起色<select id="calibStart"><option value="black">黑</option><option value="white">白</option></select></label><label>校准点（每行一个 x,y）<textarea id="calibPoints" rows="3" placeholder="0,0&#10;10,0&#10;20,0"></textarea></label><button type="submit" id="calibApply">应用交替</button></form>
+<div class="relax"><label><input type="checkbox" id="relaxCalib">停用交替检验（与其他停用互斥）</label></div>
+<div id="regionList" class="hint"></div>
+<p id="reinkReport" aria-live="polite"></p>
+</details>
+<div class="art"><section><h2>纸样扩散结果</h2><canvas id="paper" aria-label="纸样上实际变黑的点"></canvas><p class="legend"><span class="ink"></span>真正落墨 <span class="spread"></span>渗出的墨</p></section><section><h2>交付打印的落墨版</h2><canvas id="plate" aria-label="交给打印机的落墨位置"></canvas></section></div>
+</section>
 </main><script type="module" src="./ui/main.js"></script></body></html>

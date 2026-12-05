@@ -23,6 +23,10 @@
     {
       "workflow_id": "inspect",
       "command": "npm run demo"
+    },
+    {
+      "workflow_id": "reink",
+      "command": "npm run demo"
     }
   ]
 }

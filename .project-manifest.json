@@ -3,6 +3,14 @@
   "project_shape": "frontend",
   "modules": [
     {
+      "id": "bleed",
+      "path": "domain/bleed.js"
+    },
+    {
+      "id": "chain-map",
+      "path": "domain/chain-map.js"
+    },
+    {
       "id": "colors",
       "path": "domain/colors.js"
     },
@@ -45,6 +53,14 @@
     {
       "id": "projection",
       "path": "domain/projection.js"
+    },
+    {
+      "id": "regions",
+      "path": "domain/regions.js"
+    },
+    {
+      "id": "reink",
+      "path": "domain/reink.js"
     },
     {
       "id": "render",
@@ -103,12 +119,20 @@
       "path": "ui/main.js"
     },
     {
+      "id": "paper-view",
+      "path": "ui/paper-view.js"
+    },
+    {
       "id": "position",
       "path": "ui/position.js"
     },
     {
       "id": "probe",
       "path": "ui/probe.js"
+    },
+    {
+      "id": "reink-report",
+      "path": "ui/reink-report.js"
     },
     {
       "id": "render-view",
@@ -195,6 +219,26 @@
         "scanline",
         "stats"
       ]
+    },
+    {
+      "id": "reink",
+      "name": "渗墨重排",
+      "entry": "ui/main.js",
+      "steps": [
+        "按画面读序取等色链，只允许被勾选的链整链转墨或转白",
+        "在纸样上按上下左右扩散，核对分区点数、起色交替与整链同色"
+      ],
+      "success": "给出改动链最少的可行落墨版，同数时保留读序更早的链",
+      "failure": "无解时报告原因，可单独停用一项分区或交替检验后重试",
+      "verification": "npm run demo",
+      "module_ids": [
+        "bleed",
+        "chain-map",
+        "regions",
+        "reink",
+        "paper-view",
+        "reink-report"
+      ]
     }
   ],
   "complexity": {
@@ -202,7 +246,8 @@
       "深度图读取",
       "双眼遮挡",
       "点阵着色",
-      "扫描线检查"
+      "扫描线检查",
+      "渗墨重排"
     ]
   }
 }
