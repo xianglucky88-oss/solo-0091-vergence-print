@@ -121,6 +121,34 @@
     {
       "id": "status",
       "path": "ui/status.js"
+    },
+    {
+      "id": "cycle-import",
+      "path": "domain/cycle-import.js"
+    },
+    {
+      "id": "cycle",
+      "path": "domain/cycle.js"
+    },
+    {
+      "id": "mincut",
+      "path": "domain/mincut.js"
+    },
+    {
+      "id": "cycle-scenario",
+      "path": "domain/cycle-scenario.js"
+    },
+    {
+      "id": "cycle-panel",
+      "path": "ui/cycle-panel.js"
+    },
+    {
+      "id": "cycle-view",
+      "path": "ui/cycle-view.js"
+    },
+    {
+      "id": "cycle-export",
+      "path": "ui/cycle-export.js"
     }
   ],
   "workflows": [
@@ -194,6 +222,29 @@
         "probe",
         "scanline",
         "stats"
+      ]
+    },
+    {
+      "id": "cycle",
+      "name": "循环制版",
+      "entry": "ui/cycle-panel.js",
+      "steps": [
+        "读取 2–16 张同尺寸深度图并按三态透明度解码（全透明为缺测，半透明无效）",
+        "逐帧横向投影与同眼遮挡，建立有效等色等价类并量化到 20/240 参考稿",
+        "按编号轨迹与同眼可见性构造循环切换变化项，最小割求最少变化、最少改动与 20 优先解",
+        "逐帧浏览、切换核对与下载同一份循环稿"
+      ],
+      "success": "验收三帧两个变体分别得到整圈 3 次与 4 次变化，指定印点颜色全部符合",
+      "failure": "帧数或尺寸不符、半透明、编号冲突或超过 8 个、参数非法均提示输入无效",
+      "verification": "npm run demo",
+      "module_ids": [
+        "cycle-import",
+        "cycle",
+        "mincut",
+        "cycle-scenario",
+        "cycle-panel",
+        "cycle-view",
+        "cycle-export"
       ]
     }
   ],

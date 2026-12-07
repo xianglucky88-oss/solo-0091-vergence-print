@@ -6,6 +6,7 @@ import { positionAt } from './position.js';
 import { updateViews } from './render-view.js';
 import { updateInspection } from './inspection-view.js';
 import { exportPng } from './export.js';
+import { initCyclePanel } from './cycle-panel.js';
 
 let map = sampleDepth();
 let ticket = 0;
@@ -56,3 +57,4 @@ for (const input of [elements.row, elements.column]) input.addEventListener('inp
 });
 elements.download.addEventListener('click', () => exportPng(elements.print, notify));
 switchMap(map);
+initCyclePanel();

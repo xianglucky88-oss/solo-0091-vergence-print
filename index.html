@@ -1,9 +1,56 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>融点工房</title><link rel="stylesheet" href="./style.css"></head>
 <body><main>
-<header><div><h1>融点工房</h1><p>从深度图生成可打印的单图随机点立体画</p></div><button id="download">导出点阵 PNG</button></header>
+<header><div><h1>融点工房</h1><p>从深度图生成可打印的单图随机点立体画，以及多帧循环制版</p></div><button id="download">导出单图点阵 PNG</button></header>
 <form id="form"><label>深度图<input id="file" type="file" accept="image/png,image/jpeg,image/webp"></label><label>参考间距（px）<input type="number" name="period" min="12" max="240" value="76" required></label><label>深度幅度（%）<input type="number" name="relief" min="0" max="48" value="28" required></label><label>种子<input type="number" name="seed" min="-2147483648" max="2147483647" value="193" required></label><label>色板<select name="palette"><option value="ink">墨绿</option><option value="citrus">柑橘</option><option value="mono">灰度</option></select></label><button type="submit">生成</button><button type="button" id="demo">载入示例</button></form>
 <p id="error" role="alert"></p>
 <div class="art"><section><h2>立体点阵</h2><canvas id="print" aria-label="立体点阵图"></canvas><p id="ruler"></p></section><section><h2>深度图</h2><canvas id="depth" aria-label="深度图，亮处较近"></canvas><p>亮处较近。点击图像或用下方滑杆检查像素对。</p></section></div>
 <section class="inspection"><div class="scan-head"><h2>扫描线检查</h2><p id="totals" aria-live="polite"></p></div><canvas id="scanline" aria-label="扫描线深度与可见状态"></canvas><div class="sliders"><label>行<input type="range" id="row" min="0"></label><label>列<input type="range" id="column" min="0"></label></div><output id="probe" aria-live="polite"></output></section>
+
+<section class="cycle-panel" id="cycle-panel" aria-labelledby="cycle-title">
+  <div class="cycle-head">
+    <div><h2 id="cycle-title">循环制版</h2><p>接收 2–16 张同尺寸深度图，沿用参考间距、深度幅度与种子做逐帧制版。全透明像素是未测表面：不投影、也不遮挡；其他透明度提示输入无效。成图为原尺寸不透明点阵，只用灰阶调色板的 20 与 240 两级。</p></div>
+    <div class="cycle-samples">
+      <button type="button" id="cycle-sample-occluder">载入验收三帧（第三帧遮挡 · 整圈 3 次）</button>
+      <button type="button" id="cycle-sample-transparent">载入变体（第三帧 23 全透明 · 整圈 4 次）</button>
+    </div>
+  </div>
+  <form id="cycle-form" class="cycle-form">
+    <label class="cycle-file-label">循环深度图（2–16 张，同尺寸）<input id="cycle-files" type="file" accept="image/png,image/jpeg,image/webp" multiple></label>
+    <label>参考间距（px）<input type="number" id="cycle-period" min="12" max="240" value="76" required></label>
+    <label>深度幅度（%）<input type="number" id="cycle-relief" min="0" max="48" value="28" required></label>
+    <label>种子<input type="number" id="cycle-seed" min="-2147483648" max="2147483647" value="193" required></label>
+    <button type="submit" id="cycle-generate">重新制版</button>
+  </form>
+  <p id="cycle-error" role="alert"></p>
+  <div class="cycle-workspace" id="cycle-workspace" hidden>
+    <div class="cycle-main">
+      <h3>循环点阵 · 第 <span id="cycle-frame-title">1</span> 帧</h3>
+      <div class="canvas-stack"><canvas id="cycle-print" aria-label="当前帧循环点阵，仅含灰阶 20 与 240"></canvas><div class="cycle-layer" id="cycle-print-layer"></div></div>
+      <div class="frame-bar">
+        <button type="button" id="cycle-prev">← 上一帧</button>
+        <label class="frame-range-label">帧<input type="range" id="cycle-frame-range" min="0" max="1" value="0"></label>
+        <span id="cycle-frame-label" class="frame-label">第 1 / 1 帧</span>
+        <button type="button" id="cycle-next">下一帧 →</button>
+        <button type="button" id="cycle-download" class="cycle-download">下载本帧 PNG</button>
+      </div>
+      <p id="cycle-total" class="cycle-total" aria-live="polite"></p>
+      <p class="cycle-hint">各帧浏览与 PNG 下载都使用这同一份循环稿：先按该帧有效等色对与当前种子得到灰阶参考稿并量化到 20/240，首帧保持参考稿原样，其余帧在全部有效等色关系成立下求整圈编号-眼睛变化最少，再按参考稿改动印点数与逐点 20 优先并列裁决。</p>
+    </div>
+    <aside class="cycle-side">
+      <h3>深度图与编号标注</h3>
+      <div class="canvas-stack depth-stack"><canvas id="cycle-depth" aria-label="当前帧深度图，点击为选中编号标注源像素"></canvas><div class="cycle-layer" id="cycle-depth-layer"></div></div>
+      <p class="cycle-hint">点击深度图，把当前选中的编号标到该帧源像素；全透明（棋盘格）像素未测，不可标注；同一帧一个源像素只能标一个编号；某帧未出现或未测可留空。</p>
+      <div class="marker-editor">
+        <div class="marker-head"><h3>表面点编号（最多 8）</h3><button type="button" id="marker-add">＋ 添加编号</button></div>
+        <div id="marker-list" class="marker-list"></div>
+      </div>
+      <div class="transition-box">
+        <div class="transition-head"><h3>逐次切换核对</h3><div class="transition-nav"><button type="button" id="transition-prev" aria-label="上一个切换">‹</button><select id="transition-select" aria-label="选择帧间切换"></select><button type="button" id="transition-next" aria-label="下一个切换">›</button></div></div>
+        <p id="transition-summary" class="transition-summary"></p>
+        <ul id="comparison-list" class="comparison-list"></ul>
+      </div>
+    </aside>
+  </div>
+</section>
 </main><script type="module" src="./ui/main.js"></script></body></html>
